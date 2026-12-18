@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Class QR Code Maker</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    body { font-family: -apple-system, sans-serif; text-align: center; padding: 40px 20px; background: #f4f4f9; }
+    .card { background: white; max-width: 400px; margin: auto; padding: 30px; border-radius: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+    input { width: 90%; padding: 12px; font-size: 16px; border: 1px solid #ccc; border-radius: 8px; margin-bottom: 12px; }
+    button { background: #2563eb; color: white; border: none; padding: 12px 24px; font-size: 16px; border-radius: 8px; cursor: pointer; }
+    #qrcode { margin: 24px auto; display: flex; justify-content: center; }
+    p.hint { font-size: 13px; color: #666; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Permanent QR Code Maker</h2>
+    <input type="url" id="urlInput" placeholder="Paste your published app URL here...">
+    <br>
+    <button onclick="makeQR()">Generate QR Code</button>
+    <div id="qrcode"></div>
+    <p class="hint">On iPad: Press and hold the QR code image, then tap <strong>Save to Photos</strong>.</p>
+  </div>
+
+  <script>
+    let qr;
+    function makeQR() {
+      const url = document.getElementById('urlInput').value.trim();
+      if (!url) return;
+      document.getElementById('qrcode').innerHTML = "";
+      qr = new QRCode(document.getElementById('qrcode'), {
+        text: url,
+        width: 220,
+        height: 220,
+        correctLevel: QRCode.CorrectLevel.H
+      });
+    }
+  </script>
+</body>
+</html>
